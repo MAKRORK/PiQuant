@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\color_wheel1.png" />
+    <None Remove="Assets\Fonts\BoldPixels.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\color_wheel1.png" />
+    <Resource Include="Assets\Fonts\BoldPixels.ttf" />
+  </ItemGroup>
+
+</Project>

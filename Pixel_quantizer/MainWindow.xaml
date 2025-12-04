@@ -1,0 +1,80 @@
+﻿<Window x:Class="Pixel_quantizer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Pixel_quantizer"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        Background="#080a10"
+        ResizeMode="NoResize"
+        MouseMove="Window_MouseMove"
+        MouseUp="Window_MouseUp"
+        MouseLeave="Window_MouseLeave"
+        Title="Pixel quantizer" Height="822" Width="900"
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="48"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <local:TopControlPanel x:Name="TopPanel" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"/>
+        <local:TopSettingsPanel x:Name="SettingsPanel" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"/>
+        <Grid Grid.Column="0" Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="9*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Background="#181e30" Grid.Column="0" BorderThickness="2, 2, 0, 0" BorderBrush="#28314f"/>
+            <Border Grid.Row="0" Grid.Column="0" 
+                 BorderThickness="3" 
+                 BorderBrush="#9faacf"
+                 Margin="50, 80"
+                 CornerRadius="60"/>
+            <Viewbox Grid.Row="0" Grid.Column="0" Height="80" Width="80">
+                <Path 
+                  Height="24" Width="24"
+                  StrokeEndLineCap="Round"
+                  StrokeStartLineCap="Round"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                  Stroke="#9faacf"
+                  StrokeThickness="1.5"
+                  Data="M15 21H9C6.17157 21 4.75736 21 3.87868 20.1213C3 19.2426 3 17.8284 3 15M21 15C21 17.8284 21 19.2426 20.1213 20.1213C19.8215 20.4211 19.4594 20.6186 19 20.7487"/>
+
+            </Viewbox>
+            <Viewbox Grid.Row="0" Grid.Column="0" Height="80" Width="80">
+                <Path 
+                     Height="24" Width="24"
+                     StrokeEndLineCap="Round"
+                     StrokeStartLineCap="Round"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Stroke="#9faacf"
+                     StrokeThickness="1.5"
+                     Data="M12 16V3M12 3L16 7.375M12 3L8 7.375"/>
+            </Viewbox>
+            <local:ImagePanel x:Name="ImagePreview" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"/>
+        </Grid>
+        
+        <Grid Grid.Column="1" Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="6*" />
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="1*" />
+            </Grid.RowDefinitions>
+            <local:ColorPicker Grid.Row="0" x:Name="ColorWheel"/>
+            <Border Grid.Row="0" BorderThickness="2, 2, 2, 1" BorderBrush="#28314f"/>
+            <Border Grid.Row="1" Grid.RowSpan="2" BorderThickness="2, 1, 2, 2" BorderBrush="#28314f"/>
+            <Button Grid.Row="2"
+                Margin="20, 20, 20, 20"
+                Content="Quantize"
+                Style="{StaticResource CustomButtonStyle}"/>
+            <local:ColorPanel Grid.Row="1" x:Name="ColorsPanel"/>
+
+        </Grid>
+    </Grid>
+</Window>

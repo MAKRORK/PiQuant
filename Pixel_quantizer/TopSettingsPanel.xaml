@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="Pixel_quantizer.TopSettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Pixel_quantizer"
+             mc:Ignorable="d" 
+             d:DesignHeight="48" d:DesignWidth="900">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="4*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="5*" />
+            <ColumnDefinition Width="1*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Grid.ColumnSpan="9" Background="#080a10" BorderThickness="2, 2, 0, 0" BorderBrush="#28314f"/>
+        <Border Grid.Column="9" Background="#080a10" BorderThickness="2, 2, 2, 0" BorderBrush="#28314f"/>
+        <TextBox 
+             Grid.Row="0" 
+             Grid.Column="1" 
+             x:Name="SizeXText" 
+             Text=""
+             TextAlignment="Left"
+             TextChanged="SizeXText_TextChanged"
+             PreviewTextInput="SizeYText_PreviewTextInput"
+             DataObject.Pasting="SizeYText_Pasting"
+             VerticalAlignment="Center"
+             Background="#080a10"
+             BorderBrush="#9faacf"
+             BorderThickness="2"
+             FontFamily="pack://application:,,,/Assets/Fonts/#BoldPixels"
+             FontSize="20"
+             Foreground="#c6cde3"
+             Margin="2, 2, 0, 2" 
+             Height="24"/>
+        <Border Grid.Row="0" x:Name="LinkSizes"  Grid.Column="2" Margin="0, 12" 
+            MouseEnter="Button_MouseEnter" MouseLeave="Button_MouseLeave"
+            MouseLeftButtonDown="LinkSizes_MouseLeftButtonDown"
+            Background="Transparent">
+            <Viewbox Margin="2">
+                <Path 
+                     Height="16" Width="16"
+                     StrokeEndLineCap="Round"
+                     StrokeStartLineCap="Round"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Stroke="#28314f"
+                     Fill="#28314f"
+                     StrokeThickness="0"
+                     Data="M7.05025 1.53553C8.03344 0.552348 9.36692 0 10.7574 0C13.6528 0 16 2.34721 16 5.24264C16 6.63308 15.4477 7.96656 14.4645 8.94975L12.4142 11L11 9.58579L13.0503 7.53553C13.6584 6.92742 14 6.10264 14 5.24264C14 3.45178 12.5482 2 10.7574 2C9.89736 2 9.07258 2.34163 8.46447 2.94975L6.41421 5L5 3.58579L7.05025 1.53553Z
+                     M7.53553 13.0503L9.58579 11L11 12.4142L8.94975 14.4645C7.96656 15.4477 6.63308 16 5.24264 16C2.34721 16 0 13.6528 0 10.7574C0 9.36693 0.552347 8.03344 1.53553 7.05025L3.58579 5L5 6.41421L2.94975 8.46447C2.34163 9.07258 2 9.89736 2 10.7574C2 12.5482 3.45178 14 5.24264 14C6.10264 14 6.92742 13.6584 7.53553 13.0503Z
+                     M5.70711 11.7071L11.7071 5.70711L10.2929 4.29289L4.29289 10.2929L5.70711 11.7071Z"/>
+            </Viewbox>
+        </Border>
+        <TextBox 
+             Grid.Row="0" 
+             Grid.Column="3" 
+             x:Name="SizeYText" 
+             Text=""
+             TextChanged="SizeYText_TextChanged"
+             PreviewTextInput="SizeYText_PreviewTextInput"
+             DataObject.Pasting="SizeYText_Pasting"
+             TextAlignment="Left"
+             VerticalAlignment="Center"
+             Background="#080a10"
+             BorderBrush="#9faacf"
+             BorderThickness="2"
+             FontFamily="pack://application:,,,/Assets/Fonts/#BoldPixels"
+             FontSize="20"
+             Foreground="#c6cde3"
+             Margin="0, 2, 2, 2" 
+             Height="24"/>
+        <Button Grid.Row="0" Grid.Column="4"
+            Margin="8, 8, 0, 8"
+            Content="Resize"
+            Click="Button_Click"
+            Style="{StaticResource CustomButtonStyle}"/>
+        <CheckBox 
+             Grid.Row="0" 
+             Grid.Column="6" 
+             x:Name="UseTransparent" 
+             Content="Transparent"
+             VerticalAlignment="Center"
+             HorizontalAlignment="Center"
+             Foreground="#c6cde3"
+             FontFamily="pack://application:,,,/Assets/Fonts/#BoldPixels"
+             FontSize="20"
+             Style="{StaticResource CustomCheckBox}"
+             Margin="0, 0, 0, 0"/>
+    </Grid>
+</UserControl>

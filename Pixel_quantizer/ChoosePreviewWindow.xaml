@@ -1,0 +1,48 @@
+﻿<Window x:Class="Pixel_quantizer.ChoosePreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Pixel_quantizer"
+        mc:Ignorable="d"
+        WindowStyle="None"
+        Title="ChoosePreviewWindow" Height="300" Width="300"
+        Background="#080a10"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="55" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" Background="#080a10" BorderThickness="2, 0, 2, 2" BorderBrush="#28314f"/>
+        <local:TopControlPanel Grid.Column="0" Grid.Row="0" x:Name="TopPanel"/>
+        
+        
+        <ListBox Grid.Row="1" Grid.Column="0" x:Name="VariantsListBox" 
+            Background="#080a10" ScrollViewer.VerticalScrollBarVisibility="Auto"
+            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+            HorizontalAlignment="Stretch" BorderThickness="2,0" BorderBrush="#28314f">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <ContentPresenter/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+        <Button Grid.Row="2"
+            Margin="100, 5, 100, 10"
+            Content="Ok"
+            x:Name="Ok"
+            IsHitTestVisible="True"
+            Background="#28314f"
+            Click="Ok_Click"
+            Style="{StaticResource CustomButtonStyle}"/>
+    </Grid>
+</Window>
