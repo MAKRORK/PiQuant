@@ -60,6 +60,14 @@ namespace Pixel_quantizer
             ColorWheel.onMouseGlobalUp();
         }
 
-        
+        private void QuantizeButton_Click(object sender, RoutedEventArgs e)
+        {
+            List<Color> colors = ColorsPanel.getColorsList();
+            WriteableBitmap? wb = ImagePreview.getWBitmap();
+            if (wb != null)
+            {
+                Quantizer.quantize(wb, colors);
+            }
+        }
     }
 }

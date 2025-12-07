@@ -39,6 +39,11 @@ namespace Pixel_quantizer
             mainWindow = mw;
         }
 
+        public WriteableBitmap? getWBitmap()
+        {
+            return wBitmap;
+        }
+
         private void BrowseFile_MouseEnter(object sender, MouseEventArgs e)
         {
             if (BrowseFile.Child is Viewbox)

@@ -72,6 +72,8 @@
             <Button Grid.Row="2"
                 Margin="20, 20, 20, 20"
                 Content="Quantize"
+                x:Name="QuantizeButton"
+                Click="QuantizeButton_Click"
                 Style="{StaticResource CustomButtonStyle}"/>
             <local:ColorPanel Grid.Row="1" x:Name="ColorsPanel"/>
 
